@@ -19,7 +19,12 @@ You need Docker. Nothing else has to be installed.
 docker compose up --build
 ```
 
-This starts PostgreSQL, Redis, Kafka and the application on <http://localhost:8080>.
+This starts PostgreSQL, Redis, Kafka and the application on <http://localhost:8080>. The
+infrastructure is also published on host ports 15432 (PostgreSQL), 16379 (Redis) and 29092
+(Kafka), chosen so they do not clash with locally installed services. With those containers
+running you can also start the application from an IDE or with
+`./gradlew bootRun --args=--spring.profiles.active=dev`; the defaults in `application.yml` point
+at these ports.
 
 | What                | Where                                              |
 | ------------------- | -------------------------------------------------- |
@@ -272,7 +277,7 @@ only example values for a local setup.
 | Property                             | Default            | Meaning                                    |
 | ------------------------------------ | ------------------ | ------------------------------------------ |
 | `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` | local example    | PostgreSQL connection                      |
-| `REDIS_HOST`, `REDIS_PORT`           | `localhost`, 6379  | Redis                                      |
+| `REDIS_HOST`, `REDIS_PORT`           | `localhost`, 16379 | Redis                                      |
 | `KAFKA_BOOTSTRAP_SERVERS`            | `localhost:29092`  | Kafka                                      |
 | `wallet.limits.daily-transfer-count` | 20                 | Completed transfers per customer per day   |
 | `wallet.limits.daily-transfer-amount.<CUR>` | per currency | Total transferred per customer per day    |
