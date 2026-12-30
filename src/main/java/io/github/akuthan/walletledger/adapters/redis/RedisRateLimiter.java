@@ -25,7 +25,7 @@ public class RedisRateLimiter implements RateLimiter {
 
   @Override
   public boolean tryAcquire(String key) {
-    long windowIndex = clock.millis() / window.toMillis();
+    long windowIndex = clock.instant().toEpochMilli() / window.toMillis();
     String counterKey = "ratelimit:" + key + ":" + windowIndex;
     Long count = redis.opsForValue().increment(counterKey);
     if (count != null && count == 1L) {
