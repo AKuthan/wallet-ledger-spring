@@ -1,0 +1,9 @@
+# Dev profile: enables the in-memory signing key and the POST /dev/token endpoint.
+# Never activate this profile in a real deployment. Outside "dev", point the service
+# at a real identity provider instead, for example:
+#
+#   spring.security.oauth2.resourceserver.jwt.jwk-set-uri: https://idp.example.org/.well-known/jwks.json
+management:
+  endpoint:
+    health:
+      show-details: always
