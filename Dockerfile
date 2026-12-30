@@ -1,16 +1,17 @@
 # syntax=docker/dockerfile:1
 
 # ---- build stage ----
-FROM eclipse-temurin:21-jdk AS build
+# The Gradle image already contains the same Gradle version the wrapper pins,
+# so the image build does not need to download a distribution.
+FROM gradle:8.14.3-jdk21 AS build
 WORKDIR /workspace
 
-# Resolve the wrapper and dependencies first so they are cached between builds.
-COPY gradlew settings.gradle.kts build.gradle.kts ./
-COPY gradle gradle
-RUN chmod +x gradlew && ./gradlew --no-daemon dependencies > /dev/null
+# Resolve dependencies first so they are cached between builds.
+COPY settings.gradle.kts build.gradle.kts ./
+RUN gradle --no-daemon dependencies > /dev/null
 
 COPY src src
-RUN ./gradlew --no-daemon bootJar -x test -x spotlessCheck
+RUN gradle --no-daemon bootJar
 
 # ---- runtime stage ----
 FROM eclipse-temurin:21-jre
