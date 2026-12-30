@@ -1,0 +1,12 @@
+# Overrides for integration tests. Infrastructure addresses come from Testcontainers.
+wallet:
+  limits:
+    daily-transfer-count: 50
+    daily-transfer-amount:
+      TRY: 100000.00
+      EUR: 5000.00
+      USD: 5000.00
+  rate-limit:
+    requests-per-minute: 100000
+  outbox:
+    poll-interval-ms: 100
